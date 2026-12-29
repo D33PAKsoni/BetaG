@@ -105,10 +105,4 @@ Open the top-right **Menu** button in [static/index.html](static/index.html), to
 | **SPARSH agency mismatch rejection** | Sample `sparsh_rejection` (`static/demo_samples/sparsh_rejection.png`) | `ACTION_NEEDED` with `warning_signs.level="NONE"`. Explains that a rejected certificate requires a fresh SPARSH submission, with no false scam alarm. |
 | **Suspicious SMS (OTP + APK + urgency)** | Sample `pension_scam_warning` (`static/demo_samples/pension_scam_warning.png`) | `HIGH_WARNING`, `WARNING_FIRST`, and `SUSPICIOUS_UNVERIFIED`. Strips unsafe links from handoffs and cites Cyber Helpline `1930`. |
 
-## Zero-cost (\$0) HTTPS deployment
-
-Mobile microphone recording (`MediaRecorder`) and PWA home-screen installation require HTTPS outside `localhost`. BetaG ships a non-root container (`uid=1000`) in [Dockerfile](Dockerfile) and a one-click free blueprint in [render.yaml](render.yaml).
-
-- **Strictly \$0 HTTPS hosting without a credit card.** Follow [DEPLOY_FREE.md](DEPLOY_FREE.md) for Render Free (`render.yaml`) or Hugging Face Spaces Free Docker paired with Google AI Studio Free Tier.
-- **Google Cloud Run deployment and billing guardrails.** Follow [DEPLOY_CLOUD_RUN.md](DEPLOY_CLOUD_RUN.md) and [DECISIONS.md](DECISIONS.md) for Secret Manager setup, `us-central1` vs `asia-south1` pricing, and the sub-\$5 monthly cost breakdown.
 - **Future native Android companion roadmap.** See [FUTURE_PLANS.md](FUTURE_PLANS.md) for the planned on-device notification filtering, Kotlin and LiteRT NLP stack, and Google Play compliance design.
