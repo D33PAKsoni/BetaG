@@ -1,0 +1,35 @@
+stateDiagram-v2
+    title BetaG Multi-Turn Pension Safety Statechart (Verified Depth 4)
+
+    state "Fresh Session" as Fresh
+    state "Accepted (Verified Latest)" as Accepted
+    state "Not Yet Confirmed" as Unconfirmed
+    state "Action Needed (Rejected)" as Rejected
+    state "Need More Info" as NeedInfo
+    state "Scam Warning Active" as Scam
+
+    [*] --> Fresh
+
+    Fresh --> Accepted : clear recent acceptance SMS
+    Fresh --> Unconfirmed : new Pramaan ID or stale 2021 SMS
+    Fresh --> Rejected : official rejection notice
+    Fresh --> NeedInfo : blurry photo, recollection, or follow-up
+    Fresh --> Scam : OTP, APK, or urgent short-link SMS
+
+    Accepted --> Unconfirmed : newer Pramaan ID without approval
+    Accepted --> Rejected : newer rejection notice
+    Accepted --> NeedInfo : blurry photo or recollection
+    Accepted --> Scam : suspicious SMS overrides approval
+
+    Unconfirmed --> Accepted : same-ID or newer acceptance SMS
+    Unconfirmed --> Rejected : newer rejection notice
+    Unconfirmed --> Scam : suspicious SMS
+
+    Rejected --> Scam : suspicious SMS
+
+    NeedInfo --> Accepted : clear acceptance or follow-up with prior approval
+    NeedInfo --> Scam : suspicious SMS
+
+    Scam --> Scam : follow-up without new clean SMS [warning carried forward]
+    Scam --> Accepted : new clean accepted SMS [separate turn]
+    Scam --> Unconfirmed : new clean unconfirmed or stale SMS

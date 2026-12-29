@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: betag-pwa
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: BETAG_MODEL
+        value: gemini-helium
+      - key: BETAG_VERIFIER_MODEL
+        value: gemini-helium
+      - key: BETAG_TTS_MODEL
+        value: gemini-3.8-flash-lite-tts
+      - key: BETAG_AGENTIC_VERIFY
+        value: "true"
+      - key: BETAG_ALLOW_PAID_VERTEX
+        value: "false"
+      - key: BETAG_SESSION_SECRET
+        generateValue: true

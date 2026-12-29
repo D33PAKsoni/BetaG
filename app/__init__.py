@@ -1,0 +1,1 @@
+"""BetaG package marker."""

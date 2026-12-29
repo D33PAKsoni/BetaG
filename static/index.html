@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="application-name" content="BetaG" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BetaG" />
+  <title>BetaG (बेटा जी)</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Google Top App Bar (M3 light) -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ब</div>
+        <div class="brand-text">
+          <h1>BetaG <span class="brand-hi">बेटा जी</span></h1>
+          <span id="runtime-dot" class="runtime-dot" title="Checking status…"></span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="hinglish">Hinglish</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button id="menu-btn" class="icon-circle-btn" type="button" aria-expanded="false" aria-controls="options-drawer" aria-label="Menu">
+          <span class="ms" aria-hidden="true">more_vert</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Elder-friendly PWA Install Banner (hidden automatically when opened as installed app) -->
+    <div id="pwa-install-bar" class="pwa-install-bar hidden" role="region" aria-label="Install BetaG as phone app">
+      <div class="pwa-bar-info">
+        <span class="ms pwa-bar-icon" aria-hidden="true">install_mobile</span>
+        <div class="pwa-bar-copy">
+          <strong id="lbl-pwa-title">Phone par App rakhein</strong>
+          <span id="lbl-pwa-sub">Website ki jagah seedhe icon se kholein</span>
+        </div>
+      </div>
+      <div class="pwa-bar-actions">
+        <button id="pwa-install-btn" class="pwa-install-btn" type="button">Install App</button>
+        <button id="pwa-dismiss-btn" class="pwa-dismiss-btn" type="button" aria-label="Close install banner">
+          <span class="ms ms-sm" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible M3 Menu & Judge Drawer (hidden by default) -->
+    <section id="options-drawer" class="options-drawer hidden" aria-label="Options and fictional demo scenarios">
+      <div class="drawer-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="auto-speak-toggle" />
+          <span id="lbl-auto-speak">Auto-speak replies</span>
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" id="inspector-toggle" />
+          <span id="lbl-inspector-toggle">Show Evidence Inspector (Judges)</span>
+        </label>
+      </div>
+
+      <div class="drawer-row drawer-actions">
+        <div class="drawer-btn-group">
+          <button id="new-chat-btn" class="tonal-pill-btn" type="button">
+            <span class="ms ms-sm" aria-hidden="true">refresh</span>
+            <span id="lbl-new-chat">New chat</span>
+          </button>
+          <button id="drawer-install-btn" class="tonal-pill-btn hidden" type="button">
+            <span class="ms ms-sm" aria-hidden="true">install_mobile</span>
+            <span id="lbl-drawer-install">Install App</span>
+          </button>
+        </div>
+        <span id="mode-status-text" class="mode-status-text">Checking server…</span>
+      </div>
+
+      <div class="demo-section">
+        <p id="lbl-demo-title" class="demo-title">Fictional demo scenarios</p>
+        <div class="chip-grid">
+          <button type="button" class="demo-chip" data-text="08 Nov 2026: Your Jeevan Pramaan ID JP2026-4491 generated successfully.">
+            A1. New 2026 Pramaan ID (send first)
+          </button>
+          <button type="button" class="demo-chip" data-text="12 Nov 2025: Your DLC JP2025-8812 was accepted by SBI.">
+            A2. Old 2025 Accepted SMS (send second)
+          </button>
+          <button type="button" class="demo-chip" data-sample="meera_mixed_history" data-text="Yeh mera SMS screenshot hai. Kya naya accept hua?">
+            Meera's mixed SMS screenshot (2024 vs 2025)
+          </button>
+          <button type="button" class="demo-chip" data-sample="sparsh_rejection" data-text="Mujhe yeh rejection message aaya hai.">
+            SPARSH agency mismatch rejection
+          </button>
+          <button type="button" class="demo-chip demo-chip-warn" data-sample="pension_scam_warning" data-text="Kya yeh message sahi hai?">
+            Suspicious SMS (OTP + APK + urgency)
+          </button>
+        </div>
+      </div>
+
+      <p id="lbl-drawer-privacy" class="drawer-privacy">
+        BetaG does not store conversations on a server, though configured AI services process what you share. Use fictional examples and never share OTPs or PINs.
+      </p>
+    </section>
+
+    <!-- Main conversation stream -->
+    <main id="chat-stream" class="chat-stream" aria-live="polite"></main>
+
+    <!-- M3 Snackbar / Toast -->
+    <div id="status-toast" class="status-toast hidden" role="status">
+      <span id="toast-text"></span>
+      <button id="toast-retry-btn" class="toast-retry-btn hidden" type="button">Retry</button>
+    </div>
+
+    <!-- Google Messages / Gemini style single-pill composer -->
+    <footer class="composer">
+      <!-- Web Share Target confirmation banner (elder confirms before checking) -->
+      <div id="shared-draft-bar" class="shared-draft-bar hidden" role="region" aria-label="Shared message confirmation">
+        <div class="shared-draft-head">
+          <span class="ms shared-draft-icon" aria-hidden="true">share</span>
+          <div class="shared-draft-copy">
+            <strong id="lbl-shared-title">Share kiya gaya message taiyaar hai</strong>
+            <span id="lbl-shared-sub">Check karne se pehle dekh lein — koi OTP/PIN share na karein.</span>
+          </div>
+        </div>
+        <div id="shared-pii-note" class="shared-pii-note hidden" role="alert"></div>
+        <div class="shared-draft-actions">
+          <button id="shared-discard-btn" type="button" class="shared-discard-btn">
+            <span class="ms ms-sm" aria-hidden="true">delete_outline</span>
+            <span id="lbl-shared-discard">Hataein</span>
+          </button>
+          <button id="shared-confirm-btn" type="button" class="shared-confirm-btn">
+            <span class="ms ms-sm" aria-hidden="true">verified_user</span>
+            <span id="lbl-shared-confirm">Check Karein</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pending image attachment preview -->
+      <div id="image-preview" class="attachment-preview hidden">
+        <img id="preview-img" alt="Selected screenshot preview" />
+        <div class="preview-meta">
+          <span id="preview-label">Photo ready</span>
+          <button id="remove-image-btn" type="button" class="text-btn-danger">Remove</button>
+        </div>
+      </div>
+
+      <!-- Pending voice review card (after Stop) -->
+      <div id="voice-review" class="voice-review hidden">
+        <audio id="voice-review-audio" controls preload="metadata"></audio>
+        <div class="voice-review-actions">
+          <button id="voice-discard-btn" type="button" class="review-btn discard-btn">
+            <span class="ms ms-sm" aria-hidden="true">delete_outline</span>
+            <span id="lbl-discard">Discard</span>
+          </button>
+          <label id="voice-add-photo-lbl" class="review-btn" for="image-input">
+            <span class="ms ms-sm" aria-hidden="true">photo_camera</span>
+            <span id="lbl-add-photo">Photo</span>
+          </label>
+          <button id="voice-send-btn" type="button" class="review-btn send-voice-btn">
+            <span class="ms ms-sm" aria-hidden="true">send</span>
+            <span id="lbl-send-voice">Send</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active recording pill -->
+      <div id="voice-recording" class="voice-recording hidden" role="status" aria-live="assertive">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="rec-timer" class="rec-timer">0:00</span>
+        <span class="voice-eq" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span id="rec-label" class="rec-label">Listening…</span>
+        <button id="rec-cancel-btn" type="button" class="rec-cancel-btn" aria-label="Cancel recording">
+          <span class="ms ms-sm" aria-hidden="true">close</span>
+        </button>
+        <button id="rec-stop-btn" type="button" class="rec-stop-btn" aria-label="Stop recording">
+          <span class="ms ms-sm" aria-hidden="true">stop</span>
+          <span id="lbl-stop-rec">Stop</span>
+        </button>
+      </div>
+
+      <!-- Single-pill M3 Composer: Photo + Input + Mic ALWAYS available; Send FAB appears when ready -->
+      <form id="chat-form" class="composer-pill">
+        <label id="photo-btn-lbl" class="composer-icon-btn" for="image-input" title="Attach screenshot or photo" aria-label="Attach screenshot or photo">
+          <span class="ms" aria-hidden="true">photo_camera</span>
+        </label>
+        <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+
+        <textarea
+          id="message-input"
+          rows="1"
+          placeholder="Boliye ya likhiye…"
+          aria-label="Type your pension question or paste an SMS"
+        ></textarea>
+
+        <button id="mic-btn" class="composer-mic-btn" type="button" title="Record voice note" aria-label="Record voice note">
+          <span class="ms" aria-hidden="true">mic</span>
+        </button>
+
+        <button id="send-btn" class="composer-send-btn hidden" type="submit" title="Send" aria-label="Send">
+          <span class="ms" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+
+    <!-- Step-by-Step Large-Print Install Guide Modal (for iPhone/Safari or manual browser menu) -->
+    <div id="pwa-guide-modal" class="pwa-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-guide-title">
+      <div class="pwa-modal-card">
+        <div class="pwa-modal-head">
+          <div class="brand-mark" aria-hidden="true">ब</div>
+          <h2 id="pwa-guide-title">BetaG ko App ki tarah rakhein</h2>
+        </div>
+        <ol id="pwa-guide-steps" class="pwa-guide-steps"></ol>
+        <button id="pwa-guide-close-btn" class="pwa-guide-close-btn" type="button">Samajh gaya</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
